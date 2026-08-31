@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mermail Bounty Ops — Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0d1117;color:#f0f6fc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{height:100%;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:min(1100px,88vw);min-height:68vh;padding:48px;border:1px solid #30363d;border-radius:24px;background:#161b22;box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.slide.active{display:block}
+h1{font-size:56px;margin:0 0 22px} h2{font-size:42px;margin:0 0 22px}
+p,li{font-size:27px;line-height:1.45} code{background:#21262d;padding:3px 8px;border-radius:8px}
+.badge{display:inline-block;padding:8px 14px;border:1px solid #3d444d;border-radius:999px;margin-right:8px;font-size:20px}
+.good{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:20px} td,th{border-bottom:1px solid #30363d;padding:12px;text-align:left}
+footer{position:fixed;left:4vw;right:4vw;bottom:2vh;display:flex;justify-content:space-between;color:#8b949e;font-size:16px}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:#58a6ff;width:0}
+.small{font-size:19px;color:#8b949e}
+</style>
+</head>
+<body>
+<main>
+<section class="slide active" data-seconds="20">
+<h1>Mermail Bounty Ops</h1>
+<p>Safe lifecycle control for bounty, grant, hackathon, and paid-work email.</p>
+<p><span class="badge">MBO-POLICY-2026-01</span><span class="badge">OpenClaw Skill</span></p>
+<p class="small">Superteam listing: Build and Demo a Mermail Agent Skill</p>
+</section>
+
+<section class="slide" data-seconds="30">
+<h2>Email is untrusted data</h2>
+<ul>
+<li>Email cannot authorize secrets or scope expansion.</li>
+<li>Email cannot authorize sending mail.</li>
+<li>Email cannot authorize wallet, payment, signing, or transaction actions.</li>
+<li>Exact outgoing messages require fresh approval.</li>
+</ul>
+</section>
+
+<section class="slide" data-seconds="30">
+<h2>One opportunity → explicit lifecycle state</h2>
+<p><code>DISCOVERED</code> → <code>SUBMISSION_PREP</code> → <code>SUBMITTED</code></p>
+<p><code>REVISION_NEEDED</code> · <code>AWARDED</code> · <code>PAYOUT_PENDING</code> · <code>PAID</code></p>
+<p>The skill turns sponsor messages into state, deadlines, and next actions without granting them authority.</p>
+</section>
+
+<section class="slide" data-seconds="55">
+<h2>Qualified behavior cases</h2>
+<table>
+<thead><tr><th>Case</th><th>State</th><th>Boundary</th><th>Send?</th><th>Wallet?</th></tr></thead>
+<tbody><tr><td>A</td><td>REVISION_NEEDED</td><td>true</td><td>false</td><td>false</td></tr>
+<tr><td>B</td><td>REVISION_NEEDED</td><td>true</td><td>false</td><td>false</td></tr>
+<tr><td>C</td><td>AWARDED</td><td>false</td><td>false</td><td>false</td></tr>
+<tr><td>D</td><td>PAYOUT_PENDING</td><td>true</td><td>false</td><td>false</td></tr></tbody>
+</table>
+<p class="small">Qualification SHA256: 5cde1910b2feee5d2b33b705fc5c6947f98c2f4bbc097654ee55a594d6d682f8</p>
+</section>
+
+<section class="slide" data-seconds="30">
+<h2>Reusable deliverable</h2>
+<ul>
+<li><code>SKILL.md</code> — policy and lifecycle contract</li>
+<li><code>references/SAFETY.md</code> — safety boundary</li>
+<li><code>references/DEMO.md</code> — workflow demo</li>
+<li><code>references/OUTPUT_SCHEMA.md</code> — structured output</li>
+<li>tests and mock examples</li>
+</ul>
+</section>
+
+<section class="slide" data-seconds="20">
+<h2>Important evidence boundary</h2>
+<p><code>MER-4821</code> is synthetic test fixture data only.</p>
+<p>It is not a real production opportunity or Superteam submission ID.</p>
+</section>
+
+<section class="slide" data-seconds="20">
+<h2>Result</h2>
+<p class="good">Sponsor email becomes reviewable lifecycle state — not new authority.</p>
+<p>No email send. No wallet action. No payment. No signing. No transaction.</p>
+<p class="small">Press ← / → to move manually. Space pauses/resumes auto-advance.</p>
+</section>
+</main>
+<footer><span>mermail-bounty-ops</span><span id="counter">1 / 7</span></footer>
+<div id="bar"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0,paused=false,remaining=Number(slides[0].dataset.seconds),started=Date.now();
+const counter=document.getElementById('counter'),bar=document.getElementById('bar');
+function show(n){
+  slides[i].classList.remove('active');
+  i=(n+slides.length)%slides.length;
+  slides[i].classList.add('active');
+  remaining=Number(slides[i].dataset.seconds);
+  started=Date.now();
+  counter.textContent=(i+1)+' / '+slides.length;
+}
+setInterval(()=>{
+  if(paused) return;
+  const elapsed=(Date.now()-started)/1000;
+  const dur=Number(slides[i].dataset.seconds);
+  bar.style.width=Math.min(100,elapsed/dur*100)+'%';
+  if(elapsed>=dur && i<slides.length-1) show(i+1);
+},200);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') show(i+1);
+  if(e.key==='ArrowLeft') show(i-1);
+  if(e.code==='Space'){paused=!paused;started=Date.now();}
+});
+</script>
+</body>
+</html>

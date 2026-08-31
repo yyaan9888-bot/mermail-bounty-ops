@@ -1,0 +1,19 @@
+# Local/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets / local env
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*
+
+# Python
+__pycache__/
+*.pyc
+
+# Local evidence that should not be published accidentally
+private/

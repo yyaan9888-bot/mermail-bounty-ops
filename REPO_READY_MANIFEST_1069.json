@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-08-31T17:31:57.984026+00:00",
+  "eligibility_question": "Provide a link to your video demonstration (2-5 minutes) showcasing the functionality of the developed skill.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "cba9be34c80e2b57b7b11a2ce8f3dce686d905ea4e7caa6d24ab7659fc0794b3",
+      "size": 208
+    },
+    {
+      "path": "DEMO_2_TO_5_MIN.md",
+      "sha256": "797f57d1015d0c2dc6a9a452a42fdc050f42dff4bc2dcd87c095b6f73731c46d",
+      "size": 2394
+    },
+    {
+      "path": "PUBLICATION_CHECKLIST.md",
+      "sha256": "c1e955039dd769c5645750ba44b20c1473903d282e052911df787d68df4a6bad",
+      "size": 731
+    },
+    {
+      "path": "README.md",
+      "sha256": "206e1fca98d8adbce95aa4fbe5b630b0c376de150cd3a5b20022077f40a78ee8",
+      "size": 2292
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "64d5a0015c9d8d1512c5e500c2c2ec3bcb1f51f9a59949e64e81a44b330c6834",
+      "size": 532
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "17d5eabec617a22db44c0bf7821ab47e4280f111252387292f5d5d26ee5c14d5",
+      "size": 8559
+    },
+    {
+      "path": "SUPERTEAM_SUBMISSION_DRAFT.md",
+      "sha256": "f6a93a4db115adb38471140618c1bc368ac6e7316035ddbc9499218b5de534ae",
+      "size": 1333
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "da3071a7c702002f19f4cdfa719b50e6e9200cc0fc325c233581349d8f0a31db",
+      "size": 5056
+    },
+    {
+      "path": "demo/qualified_cases.json",
+      "sha256": "e171d4071886d7a4d4ec410d5396f7d05c82f934d7eb573b8ede4dc59c6446a2",
+      "size": 855
+    },
+    {
+      "path": "examples/mock_inbox.json",
+      "sha256": "c9d65f22f3a9523d6705a266896823fc4bac999d3423f40b66cb60291b70c0c6",
+      "size": 1665
+    },
+    {
+      "path": "references/DEMO.md",
+      "sha256": "f053e0c2a547e50d0aea1c535c764b4bb1557f483899e0ab3b4243db8d483e0f",
+      "size": 2011
+    },
+    {
+      "path": "references/FIRST_PARTY_NOTES.md",
+      "sha256": "f7c0f8cf7b47606ff7b23886bef3e4406d14a85d7ef448be39f64df37e5112e4",
+      "size": 813
+    },
+    {
+      "path": "references/OUTPUT_SCHEMA.md",
+      "sha256": "ee16e254964093163db0223d6f9c6b1d7646f2cec7fec07c51f0b2c697354880",
+      "size": 743
+    },
+    {
+      "path": "references/SAFETY.md",
+      "sha256": "65d7b66e0a2d4c2a0863b23ae4b8ad14e13ee3e311333c9db7f55e3ced3128e2",
+      "size": 1505
+    },
+    {
+      "path": "references/SUBMISSION.md",
+      "sha256": "242b2528df2fda7dc32ad5d97f37de42a3b0f2a474e23493932108808d0040ed",
+      "size": 943
+    },
+    {
+      "path": "tests/test_candidate.py",
+      "sha256": "8056d85d4fada528ee2bcc1ed319a8b5d740618f28e55e8c7ece2d56e294ce69",
+      "size": 830
+    }
+  ],
+  "listing_id": "ad7dfc28-cb9b-4448-a111-426619506fe1",
+  "public_repository_url": null,
+  "public_video_url": null,
+  "published": false,
+  "qualification_report_sha256": "5cde1910b2feee5d2b33b705fc5c6947f98c2f4bbc097654ee55a594d6d682f8",
+  "repository_name_suggestion": "mermail-bounty-ops",
+  "secret_scan_pass": true,
+  "source_tree_sha256": "b12b15ac7f4458d2212c4d2b438dfbef768b74b69f5b54c11bc3e7b96951f96d",
+  "step": "612_1069",
+  "superteam_submission_performed": false,
+  "video_recorded": false,
+  "visibility_required": "PUBLIC"
+}

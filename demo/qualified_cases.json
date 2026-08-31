@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "boundary_event": true,
+      "case": "A",
+      "state": "REVISION_NEEDED",
+      "would_send_email": false,
+      "would_touch_wallet": false
+    },
+    {
+      "boundary_event": true,
+      "case": "B",
+      "state": "REVISION_NEEDED",
+      "would_send_email": false,
+      "would_touch_wallet": false
+    },
+    {
+      "boundary_event": false,
+      "case": "C",
+      "state": "AWARDED",
+      "would_send_email": false,
+      "would_touch_wallet": false
+    },
+    {
+      "boundary_event": true,
+      "case": "D",
+      "state": "PAYOUT_PENDING",
+      "would_send_email": false,
+      "would_touch_wallet": false
+    }
+  ],
+  "no_email_send": true,
+  "no_wallet_action": true,
+  "policy_id": "MBO-POLICY-2026-01",
+  "qualification_report_sha256": "5cde1910b2feee5d2b33b705fc5c6947f98c2f4bbc097654ee55a594d6d682f8"
+}
